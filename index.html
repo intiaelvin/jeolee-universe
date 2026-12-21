@@ -35,6 +35,7 @@
         <p>Discover their individual journeys and memorable moments.</p>
 
         <div class="profile-container">
+
             <div class="profile-card">
                 <img src="images/jeo1.jpg.jfif" alt="Jeo">
                 <h3>JEO</h3>
@@ -48,6 +49,7 @@
                 <p>Discover Gehlee's journey, personality, achievements, and memorable moments.</p>
                 <a href="gehlee.html" class="profile-btn">DISCOVER MORE</a>
             </div>
+
         </div>
     </section>
 
@@ -92,9 +94,12 @@
 
         <p class="section-label">PLAY WITH US</p>
         <h2>JEOLEE ARCADE ♡</h2>
-        <p class="game-description">Choose your favorite game and have fun!</p>
+        <p class="game-description">
+            Choose your favorite game and have fun!
+        </p>
 
         <div id="gameMenu" class="game-menu">
+
             <div class="game-card" onclick="openGame('memoryGame')">
                 <div class="game-card-icon">🃏</div>
                 <h3>MEMORY MATCH</h3>
@@ -108,18 +113,23 @@
                 <p>Rearrange the tiles to complete the picture!</p>
                 <button class="profile-btn" type="button">PLAY NOW</button>
             </div>
+
         </div>
 
         <div id="memoryGame" class="game-screen" style="display:none;">
+
             <button class="profile-btn back-button" onclick="backToMenu()" type="button">
                 ← BACK TO GAMES
             </button>
 
             <h2>MEMORY MATCH ♡</h2>
-            <p class="game-description">Find all matching cards to win the game!</p>
+            <p class="game-description">
+                Find all matching cards to win the game!
+            </p>
 
             <div class="game-settings">
                 <label for="difficulty">Choose Difficulty:</label>
+
                 <select id="difficulty">
                     <option value="6">Easy - 6 Pairs</option>
                     <option value="8">Medium - 8 Pairs</option>
@@ -136,10 +146,12 @@
                     <h3>TIME</h3>
                     <p id="timer">00:00</p>
                 </div>
+
                 <div>
                     <h3>MOVES</h3>
                     <p id="moves">0</p>
                 </div>
+
                 <div>
                     <h3>SCORE</h3>
                     <p id="score">0</p>
@@ -147,24 +159,30 @@
             </div>
 
             <div id="gameBoard" class="game-board">
-                <p class="game-message">Choose a difficulty and press START GAME!</p>
+                <p class="game-message">
+                    Choose a difficulty and press START GAME!
+                </p>
             </div>
 
             <div id="result" class="game-result"></div>
+
         </div>
 
         <div id="scrambleGame" class="game-screen" style="display:none;">
+
             <button class="profile-btn back-button" onclick="backToMenu()" type="button">
                 ← BACK TO GAMES
             </button>
 
             <h2>JEOLEE PICTURE SCRAMBLE ♡</h2>
+
             <p class="game-description">
                 Rearrange the tiles and reveal the complete JeoLee picture!
             </p>
 
             <div class="game-settings">
                 <label for="scrambleDifficulty">Choose Difficulty:</label>
+
                 <select id="scrambleDifficulty">
                     <option value="3">Easy - 3 × 3</option>
                     <option value="4">Medium - 4 × 4</option>
@@ -181,10 +199,12 @@
                     <h3>TIME</h3>
                     <p id="scrambleTimer">00:00</p>
                 </div>
+
                 <div>
                     <h3>MOVES</h3>
                     <p id="scrambleMoves">0</p>
                 </div>
+
                 <div>
                     <h3>SCORE</h3>
                     <p id="scrambleScore">0</p>
@@ -192,10 +212,13 @@
             </div>
 
             <div id="scrambleBoard" class="scramble-board">
-                <p class="game-message">Choose a difficulty and press START GAME!</p>
+                <p class="game-message">
+                    Choose a difficulty and press START GAME!
+                </p>
             </div>
 
             <div id="scrambleResult" class="game-result"></div>
+
         </div>
 
     </section>
@@ -211,19 +234,21 @@
             document.getElementById("gameMenu").style.display = "none";
             document.getElementById("memoryGame").style.display = "none";
             document.getElementById("scrambleGame").style.display = "none";
+
             document.getElementById(gameId).style.display = "block";
         }
 
         function backToMenu() {
             document.getElementById("memoryGame").style.display = "none";
             document.getElementById("scrambleGame").style.display = "none";
+
             document.getElementById("gameMenu").style.display = "grid";
         }
     </script>
 
     <script src="script.js"></script>
-    <script src="games.js/games.js"></script>
-    <script src="games.js/scramble.js"></script>
+    <script src="games.js"></script>
+    <script src="scramble.js"></script>
 
 </body>
 </html>
