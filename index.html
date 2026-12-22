@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeoLee Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">JEOLEE♡</div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#moments">Moments</a></li>
+                <li><a href="#arcade">Arcade</a></li>
+                <li><a href="support.html">Support Us ♡</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>WELCOME TO JEOLEE UNIVERSE</h1>
+            <p>A little universe dedicated to Jeo and Gehlee.</p>
+            <a href="#about" class="btn">EXPLORE MORE</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>MEET JEO & GEHLEE</h2>
+        <p>Discover their individual journeys and memorable moments.</p>
+
+        <div class="profile-container">
+
+            <div class="profile-card">
+                <img src="images/jeo1.jpg.jfif" alt="Jeo">
+                <h3>JEO</h3>
+                <p>Discover Jeo's journey, personality, achievements, and memorable moments.</p>
+                <a href="jeo.html" class="profile-btn">DISCOVER MORE</a>
+            </div>
+
+            <div class="profile-card">
+                <img src="images/gehlee1.jpg.jfif" alt="Gehlee">
+                <h3>GEHLEE</h3>
+                <p>Discover Gehlee's journey, personality, achievements, and memorable moments.</p>
+                <a href="gehlee.html" class="profile-btn">DISCOVER MORE</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h2>OUR GALLERY</h2>
+        <p>A collection of memorable photos.</p>
+
+        <div class="gallery-container">
+            <img src="images/jeo1.jpg.jfif" alt="Jeo">
+            <img src="images/gehlee1.jpg.jfif" alt="Gehlee">
+        </div>
+    </section>
+
+    <section class="moments" id="moments">
+        <h2>SPECIAL MOMENTS</h2>
+        <p>Celebrating the unforgettable moments that make JeoLee special.</p>
+
+        <div class="moments-container">
+
+            <a href="memories.html" class="moment-card">
+                <h3>Memories ♡</h3>
+                <p>Every moment is worth remembering.</p>
+                <span>VIEW MEMORIES →</span>
+            </a>
+
+            <div class="moment-card">
+                <h3>Our Favorites</h3>
+                <p>Celebrating Jeo and Gehlee.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="game-section" id="arcade">
+
+        <p class="section-label">PLAY WITH US</p>
+        <h2>JEOLEE ARCADE ♡</h2>
+
+        <p class="game-description">
+            Choose your favorite game and have fun!
+        </p>
+
+        <div id="gameMenu" class="game-menu">
+
+            <div class="game-card" onclick="openGame('memoryGame')">
+                <div class="game-card-icon">🃏</div>
+                <h3>MEMORY MATCH</h3>
+                <p>Find all matching JeoLee cards!</p>
+                <button class="profile-btn" type="button">PLAY NOW</button>
+            </div>
+
+            <div class="game-card" onclick="openGame('scrambleGame')">
+                <div class="game-card-icon">🧩</div>
+                <h3>PICTURE SCRAMBLE</h3>
+                <p>Rearrange the tiles to complete the picture!</p>
+                <button class="profile-btn" type="button">PLAY NOW</button>
+            </div>
+
+        </div>
+
+        <div id="memoryGame" class="game-screen" style="display:none;">
+
+            <button class="profile-btn back-button" onclick="backToMenu()" type="button">
+                ← BACK TO GAMES
+            </button>
+
+            <h2>MEMORY MATCH ♡</h2>
+
+            <p class="game-description">
+                Find all matching cards to win the game!
+            </p>
+
+            <div class="game-settings">
+
+                <label for="difficulty">Choose Difficulty:</label>
+
+                <select id="difficulty">
+                    <option value="easy">Easy - 6 Pairs</option>
+                    <option value="medium">Medium - 8 Pairs</option>
+                    <option value="hard">Hard - 10 Pairs</option>
+                </select>
+
+                <button id="startGame" class="profile-btn" type="button">
+                    START GAME
+                </button>
+
+            </div>
+
+            <div class="game-stats">
+                <div>
+                    <h3>TIME</h3>
+                    <p id="timer">00:00</p>
+                </div>
+
+                <div>
+                    <h3>MOVES</h3>
+                    <p id="moves">0</p>
+                </div>
+
+                <div>
+                    <h3>SCORE</h3>
+                    <p id="score">0</p>
+                </div>
+            </div>
+
+            <div id="gameBoard" class="game-board">
+                <p class="game-message">
+                    Choose a difficulty and press START GAME!
+                </p>
+            </div>
+
+            <div id="result" class="game-result"></div>
+
+        </div>
+
+        <div id="scrambleGame" class="game-screen" style="display:none;">
+
+            <button class="profile-btn back-button" onclick="backToMenu()" type="button">
+                ← BACK TO GAMES
+            </button>
+
+            <h2>JEOLEE PICTURE SCRAMBLE ♡</h2>
+
+            <p class="game-description">
+                Rearrange the tiles and reveal the complete JeoLee picture!
+            </p>
+
+            <div class="game-settings">
+
+                <label for="scrambleDifficulty">Choose Difficulty:</label>
+
+                <select id="scrambleDifficulty">
+                    <option value="3">Easy - 3 × 3</option>
+                    <option value="4">Medium - 4 × 4</option>
+                    <option value="5">Hard - 5 × 5</option>
+                </select>
+
+                <button id="startScramble" class="profile-btn" type="button">
+                    START GAME
+                </button>
+
+            </div>
+
+            <div class="game-stats">
+                <div>
+                    <h3>TIME</h3>
+                    <p id="scrambleTimer">00:00</p>
+                </div>
+
+                <div>
+                    <h3>MOVES</h3>
+                    <p id="scrambleMoves">0</p>
+                </div>
+
+                <div>
+                    <h3>SCORE</h3>
+                    <p id="scrambleScore">0</p>
+                </div>
+            </div>
+
+            <div id="scrambleBoard" class="scramble-board">
+                <p class="game-message">
+                    Choose a difficulty and press START GAME!
+                </p>
+            </div>
+
+            <div id="scrambleResult" class="game-result"></div>
+
+        </div>
+
+    </section>
+
+    <section class="support-section" id="support">
+        <h2>SUPPORT JEOLEE UNIVERSE ♡</h2>
+
+        <p>
+            Help us keep this little universe alive!
+            Your voluntary support helps us maintain and improve
+            our website and create more experiences for the community.
+        </p>
+
+        <a href="support.html" class="btn">
+            SUPPORT US ♡
+        </a>
+    </section>
+
+    <footer>
+        <h3>JEOLEE♡</h3>
+        <p>Made with love for Jeo and Gehlee.</p>
+        <p>© 2026 JeoLee Universe. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openGame(gameId) {
+            document.getElementById("gameMenu").style.display = "none";
+            document.getElementById("memoryGame").style.display = "none";
+            document.getElementById("scrambleGame").style.display = "none";
+
+            document.getElementById(gameId).style.display = "block";
+        }
+
+        function backToMenu() {
+            document.getElementById("memoryGame").style.display = "none";
+            document.getElementById("scrambleGame").style.display = "none";
+
+            document.getElementById("gameMenu").style.display = "grid";
+        }
+    </script>
+
+    <script src="script.js"></script>
+    <script src="games.js/games.js"></script>
+    <script src="scramble.js/scramble.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JeoLee Memories ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff3f6;
+    color: #65465a;
+}
+
+header {
+    padding: 22px;
+    text-align: center;
+    background: #f8dce7;
+}
+
+header h1 {
+    letter-spacing: 3px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 12px;
+    color: #854d6c;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+.hero h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.memories {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+}
+
+.memory-card {
+    background: white;
+    padding: 13px 13px 25px;
+    box-shadow: 0 5px 18px #b98b9c35;
+    cursor: pointer;
+    position: relative;
+    transition: transform .3s;
+}
+
+.memory-card:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.memory-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.memory-card:hover {
+    transform: rotate(0) translateY(-7px);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.tape {
+    position: absolute;
+    width: 75px;
+    height: 22px;
+    background: #f4c8d6cc;
+    top: -10px;
+    left: 38%;
+    transform: rotate(-5deg);
+}
+
+.memory-card h3 {
+    margin-top: 17px;
+    text-align: center;
+}
+
+.memory-card p {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.memory-date {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #ad7891;
+}
+
+.viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #241722ef;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.viewer.active {
+    display: flex;
+    animation: fade .25s ease;
+}
+
+.viewer-content {
+    background: #fff8fa;
+    padding: 18px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    position: relative;
+    border-radius: 8px;
+}
+
+.viewer img {
+    max-width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+}
+
+.viewer h2 {
+    margin: 15px 0 8px;
+}
+
+.viewer p {
+    line-height: 1.6;
+}
+
+.close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #75465e;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.controls button {
+    border: none;
+    background: #e9b9ce;
+    color: #59364a;
+    padding: 11px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #d99ab7;
+}
+
+footer {
+    background: #f8dce7;
+    text-align: center;
+    padding: 25px;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 500px) {
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .memory-card img {
+        height: 200px;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+
+    .controls button {
+        padding: 10px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JEOLEE ♡</h1>
+    <a href="index.html" class="back">← Back to Home</a>
+</header>
+
+<section class="hero">
+    <h2>Our Little Memories ♡</h2>
+    <p>A scrapbook filled with special moments, iconic quotes, and memories worth keeping forever.</p>
+</section>
+
+<section class="memories" id="memories">
+
+    <div class="memory-card"
+         data-title="A Special Moment"
+         data-date="JeoLee Universe"
+         data-description="DON’T CHASE BUTTERFLIES. BUILD A GARDEN AND THE BUTTERFLIES WILL COME TO YOU."
+         data-image="images/jeo1.jpg.jfif">
+
+        <div class="tape"></div>
+        <img src="images/jeo1.jpg.jfif" alt="JeoLee memory">
+        <h3>A Special Moment ♡</h3>
+        <p>DON’T CHASE BUTTERFLIES. BUILD A GARDEN AND THE BUTTERFLIES WILL COME TO YOU.</p>
+        <span class="memory-date">JeoLee Universe</span>
+    </div>
+
+    <div class="memory-card"
+         data-title="Gehlee's Philosophy ♡"
+         data-date="Gehlee Dangca"
+         data-description="TO BE CRINGE IS TO BE FREE."
+         data-image="images/gehlee1.jpg.jfif">
+
+        <div class="tape"></div>
+        <img src="images/gehlee1.jpg.jfif" alt="Gehlee memory">
+        <h3>Gehlee's Philosophy ♡</h3>
+        <p>TO BE CRINGE IS TO BE FREE.</p>
+        <span class="memory-date">Gehlee Dangca</span>
+    </div>
+
+</section>
+
+<div class="viewer" id="viewer">
+    <div class="viewer-content">
+
+        <button class="close" id="closeViewer" aria-label="Close">&times;</button>
+
+        <img id="viewerImage" src="" alt="Selected memory">
+        <h2 id="viewerTitle"></h2>
+        <p id="viewerDate"></p>
+        <p id="viewerDescription"></p>
+
+        <div class="controls">
+            <button id="prevButton">← Previous</button>
+            <button id="nextButton">Next →</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <h3>JEOLEE ♡</h3>
+    <p>Every memory has a place in our universe.</p>
+</footer>
+
+<script>
+const cards = [...document.querySelectorAll(".memory-card")];
+
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewerImage");
+const viewerTitle = document.getElementById("viewerTitle");
+const viewerDate = document.getElementById("viewerDate");
+const viewerDescription = document.getElementById("viewerDescription");
+
+let currentIndex = 0;
+
+function showMemory(index) {
+    currentIndex = (index + cards.length) % cards.length;
+
+    const card = cards[currentIndex];
+
+    viewerImage.src = card.dataset.image;
+    viewerTitle.textContent = card.dataset.title;
+    viewerDate.textContent = card.dataset.date;
+    viewerDescription.textContent = card.dataset.description;
+
+    viewer.classList.add("active");
+}
+
+cards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+        showMemory(index);
+    });
+});
+
+document.getElementById("closeViewer").addEventListener("click", () => {
+    viewer.classList.remove("active");
+});
+
+document.getElementById("prevButton").addEventListener("click", () => {
+    showMemory(currentIndex - 1);
+});
+
+document.getElementById("nextButton").addEventListener("click", () => {
+    showMemory(currentIndex + 1);
+});
+
+viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) {
+        viewer.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (!viewer.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        viewer.classList.remove("active");
+    }
+
+    if (event.key === "ArrowRight") {
+        showMemory(currentIndex + 1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        showMemory(currentIndex - 1);
+    }
+});
+</script>
+
+</body>
+</html>

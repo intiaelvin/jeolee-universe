@@ -1,0 +1,863 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #080808;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    background: #080808;
+    border-bottom: 1px solid #ff1493;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    color: #ff1493;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #ff1493;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle at center, #39001e, #080808 70%);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #d0c0ca;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.btn,
+.profile-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: #ff1493;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.btn:hover,
+.profile-btn:hover {
+    background: transparent;
+    border-color: #ff1493;
+    box-shadow: 0 0 20px #ff1493;
+}
+
+/* GENERAL SECTIONS */
+
+.about,
+.gallery,
+.moments {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.about {
+    background: #10000a;
+}
+
+.about h2,
+.gallery h2,
+.moments h2 {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.about > p,
+.gallery > p,
+.moments > p {
+    color: #b9aab3;
+    margin-bottom: 50px;
+    line-height: 1.8;
+}
+
+/* PROFILE CARDS */
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.profile-card {
+    width: 345px;
+    padding: 22px;
+    background: #1a1017;
+    border: 1px solid #4b1634;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff1493;
+    box-shadow: 0 0 25px #ff149355;
+}
+
+.profile-card img {
+    width: 100%;
+    height: 355px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.profile-card:hover img {
+    transform: scale(1.02);
+}
+
+.profile-card h3 {
+    color: #ff1493;
+    font-size: 27px;
+    margin: 22px 0 12px;
+    letter-spacing: 3px;
+}
+
+.profile-card p {
+    color: #c9bbc3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* GALLERY */
+
+.gallery {
+    background: #080808;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.gallery-container img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #ff1493;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #ff149355;
+}
+
+/* SPECIAL MOMENTS */
+
+.moments {
+    background: linear-gradient(135deg, #220014, #080808);
+}
+
+.moments-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.moment-card {
+    width: 300px;
+    padding: 35px 25px;
+    background: #1a1017;
+    border: 1px solid #4b1634;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.moment-card:hover {
+    border-color: #ff1493;
+    transform: translateY(-8px);
+}
+
+.moment-card h3 {
+    color: #ff1493;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.moment-card p {
+    color: #d0c0ca;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* INDIVIDUAL PROFILE PAGES */
+
+.profile-hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    padding: 70px 10%;
+    background: radial-gradient(circle, #35001d, #080808 75%);
+}
+
+.individual-image {
+    width: 350px;
+    height: 450px;
+    border: 2px solid #ff1493;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #ff149355;
+    flex-shrink: 0;
+}
+
+.individual-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.individual-info {
+    max-width: 500px;
+}
+
+.individual-info h1 {
+    font-size: 75px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.individual-info h1 span {
+    color: #ff1493;
+}
+
+.individual-info h3 {
+    color: #ff1493;
+    letter-spacing: 3px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.individual-info p {
+    color: #d0c0ca;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* INDIVIDUAL ABOUT */
+
+.individual-about {
+    padding: 100px 15%;
+    text-align: center;
+    background: #10000a;
+}
+
+.individual-about h2,
+.individual-gallery h2 {
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.individual-about h2 span,
+.individual-gallery h2 span {
+    color: #ff1493;
+}
+
+.individual-about p {
+    color: #d0c0ca;
+    line-height: 2;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* INDIVIDUAL GALLERY */
+
+.individual-gallery {
+    padding: 90px 8%;
+    text-align: center;
+    background: #080808;
+}
+
+.individual-gallery img {
+    max-width: 300px;
+    max-height: 350px;
+    width: 100%;
+    object-fit: cover;
+    border: 1px solid #ff1493;
+    border-radius: 12px;
+}
+
+/* ARCADE */
+
+.games-hero {
+    min-height: 45vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: radial-gradient(circle, #39001e, #080808 75%);
+}
+
+.section-label {
+    color: #ff1493;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.game-section {
+    padding: 80px 8%;
+    text-align: center;
+    background: #10000a;
+}
+
+.game-section h2 {
+    font-size: 38px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.game-description {
+    color: #c9bbc3;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* GAME MENU */
+
+.game-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+.game-card {
+    background: #1a1017;
+    border: 1px solid #4b1634;
+    border-radius: 15px;
+    padding: 35px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff1493;
+    box-shadow: 0 0 25px #ff149355;
+}
+
+.game-card-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.game-card h3 {
+    color: #ff1493;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.game-card p {
+    color: #c9bbc3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.game-screen {
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.back-button {
+    margin-bottom: 30px;
+}
+
+/* GAME SETTINGS */
+
+.game-settings {
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.game-settings label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.game-settings select {
+    padding: 12px 18px;
+    border-radius: 25px;
+    background: #1a1017;
+    color: white;
+    border: 1px solid #ff1493;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* GAME STATS */
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.game-stats h3 {
+    color: #ff1493;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.game-stats p {
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* MEMORY MATCH */
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 120px);
+    justify-content: center;
+    gap: 15px;
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.memory-card {
+    display: block;
+    position: relative;
+    width: 120px;
+    height: 140px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .card-inner,
+.memory-card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    border: 1px solid #ff1493;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.card-front {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff1493, #65002e);
+    font-size: 45px;
+    font-weight: 900;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #1a1017;
+}
+
+.card-back img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memory-card.matched {
+    opacity: 0.75;
+    cursor: default;
+}
+
+/* GAME MESSAGES */
+
+.game-message {
+    grid-column: 1 / -1;
+    color: #d0c0ca;
+    line-height: 1.8;
+}
+
+.game-result {
+    margin: 30px auto;
+    line-height: 2;
+}
+
+.game-result h2 {
+    color: #ff1493;
+}
+
+.game-result p {
+    color: #d0c0ca;
+}
+
+/* PICTURE SCRAMBLE */
+
+.scramble-game {
+    max-width: 900px;
+    margin: 85px auto 0;
+    padding-top: 65px;
+    border-top: 1px solid #4b1634;
+}
+
+.scramble-game h2 {
+    color: #ff1493;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.scramble-board {
+    width: min(100%, 520px);
+    aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 30px auto;
+    padding: 7px;
+    background: #1a1017;
+    border: 1px solid #ff1493;
+    border-radius: 12px;
+    box-shadow: 0 0 22px #ff149333;
+    overflow: hidden;
+}
+
+.scramble-tile {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid #ff149355;
+    border-radius: 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.scramble-tile:hover {
+    filter: brightness(1.15);
+    transform: scale(0.98);
+}
+
+.scramble-tile.empty {
+    background: #080808;
+    border: 1px dashed #ff1493;
+    cursor: default;
+}
+
+.scramble-tile.empty:hover {
+    filter: none;
+    transform: none;
+}
+
+/* SCRAMBLE GUIDE PICTURE */
+
+#scrambleGuide {
+    display: none;
+    width: min(100%, 320px);
+    margin: 25px auto 35px;
+    padding: 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #24101c, #10000a);
+    border: 1px solid #ff1493;
+    border-radius: 16px;
+    box-shadow: 0 0 25px #ff149333;
+}
+
+#scrambleGuide h3 {
+    color: #ff1493;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+#scrambleGuide img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #080808;
+    border: 2px solid #ff1493;
+    border-radius: 10px;
+}
+
+#scrambleGuide p {
+    color: #d0c0ca;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #050505;
+    border-top: 1px solid #ff1493;
+}
+
+footer h3 {
+    color: #ff1493;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #b9aab3;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .gallery-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+
+    header {
+        padding: 20px;
+    }
+
+    header nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    header nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header nav ul li a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .about,
+    .gallery,
+    .moments {
+        padding: 70px 5%;
+    }
+
+    .about h2,
+    .gallery h2,
+    .moments h2 {
+        font-size: 30px;
+    }
+
+    .profile-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .profile-card img {
+        height: 330px;
+    }
+
+    .profile-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .individual-image {
+        width: 260px;
+        height: 340px;
+    }
+
+    .individual-info h1 {
+        font-size: 50px;
+    }
+
+    .individual-about {
+        padding: 70px 8%;
+    }
+
+    .individual-about h2,
+    .individual-gallery h2 {
+        font-size: 30px;
+    }
+
+    .game-section {
+        padding: 60px 5%;
+    }
+
+    .game-board {
+        grid-template-columns: repeat(3, minmax(75px, 100px));
+        gap: 10px;
+    }
+
+    .memory-card {
+        width: 100%;
+        height: 110px;
+    }
+
+    .game-stats {
+        gap: 25px;
+    }
+
+    .game-section h2 {
+        font-size: 28px;
+    }
+
+    .scramble-board {
+        width: min(100%, 420px);
+        gap: 3px;
+        padding: 5px;
+    }
+
+    #scrambleGuide {
+        width: min(100%, 280px);
+    }
+
+    #scrambleGuide img {
+        height: 190px;
+    }
+
+    .game-menu {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 550px) {
+    .gallery-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gallery-container img {
+        height: 190px;
+    }
+
+    .scramble-game h2 {
+        font-size: 25px;
+    }
+
+    .game-stats {
+        gap: 18px;
+    }
+
+    .game-stats p {
+        font-size: 21px;
+    }
+}

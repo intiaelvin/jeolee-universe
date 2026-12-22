@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeoLee Universe | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #080808;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            background: #151019;
+            border: 1px solid #d66aa5;
+            border-radius: 22px;
+            padding: 35px 28px;
+            box-shadow: 0 0 30px rgba(214, 106, 165, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #ff8bc5;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #211927;
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: #aaa;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tabs button.active {
+            background: #e66eaa;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #49354b;
+            background: #0e0b12;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: #e66eaa;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ed70ae, #a65bd5);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .message {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 18px;
+            line-height: 1.6;
+            color: #ff9ccc;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #ff8bc5;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .dashboard {
+            display: none;
+            text-align: center;
+        }
+
+        .dashboard h2 {
+            color: #ff8bc5;
+            margin-bottom: 15px;
+        }
+
+        .wallet {
+            background: #24182a;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .wallet strong {
+            display: block;
+            color: #ff8bc5;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .logout-btn {
+            padding: 12px 25px;
+            border: 1px solid #e66eaa;
+            background: transparent;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="logo">💗 JeoLee Universe</div>
+        <p class="subtitle">Welcome to your little universe!</p>
+
+        <section id="authSection">
+
+            <div class="tabs">
+                <button id="loginTab" class="active" type="button">Login</button>
+                <button id="registerTab" type="button">Register</button>
+            </div>
+
+            <form id="authForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        minlength="3"
+                        maxlength="30"
+                        pattern="[a-zA-Z0-9_]+"
+                        required
+                        autocomplete="username"
+                        placeholder="Enter your username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        minlength="8"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                    >
+                </div>
+
+                <div class="form-group" id="confirmPasswordGroup" hidden>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Confirm your password"
+                    >
+                </div>
+
+                <button class="submit-btn" id="submitBtn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="message" id="message"></p>
+
+        </section>
+
+        <section class="dashboard" id="dashboard">
+
+            <h2>Welcome to JeoLee Universe! 🌷</h2>
+            <p id="welcomeText"></p>
+
+            <div class="wallet">
+                🪙 Your JeoLee Coins
+                <strong id="coinBalance">0</strong>
+            </div>
+
+            <p id="inventoryText">Loading your garden...</p>
+
+            <button class="submit-btn" onclick="window.location.href='coin-shop.html'">
+                Visit Coin Shop
+            </button>
+
+            <button class="submit-btn" onclick="window.location.href='index.html'">
+                Back to Homepage
+            </button>
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+                Logout
+            </button>
+
+            <p class="message" id="dashboardMessage"></p>
+
+        </section>
+
+        <a href="index.html" class="back-link">← Back to JeoLee Universe</a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+        const authForm = document.getElementById("authForm");
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+        const usernameInput = document.getElementById("username");
+        const passwordInput = document.getElementById("password");
+        const confirmPasswordInput = document.getElementById("confirmPassword");
+        const confirmPasswordGroup = document.getElementById("confirmPasswordGroup");
+        const submitBtn = document.getElementById("submitBtn");
+        const message = document.getElementById("message");
+        const authSection = document.getElementById("authSection");
+        const dashboard = document.getElementById("dashboard");
+
+        let currentMode = "login";
+
+        function setMode(mode) {
+            currentMode = mode;
+
+            loginTab.classList.toggle("active", mode === "login");
+            registerTab.classList.toggle("active", mode === "register");
+
+            confirmPasswordGroup.hidden = mode !== "register";
+            confirmPasswordInput.required = mode === "register";
+
+            passwordInput.autocomplete =
+                mode === "login" ? "current-password" : "new-password";
+
+            submitBtn.textContent =
+                mode === "login" ? "Login" : "Create Account";
+
+            message.textContent = "";
+            authForm.reset();
+        }
+
+        loginTab.addEventListener("click", () => setMode("login"));
+        registerTab.addEventListener("click", () => setMode("register"));
+
+        authForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const username = usernameInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            if (!/^[a-z0-9_]{3,30}$/.test(username)) {
+                message.textContent =
+                    "Username must be 3–30 characters and contain only letters, numbers, or underscores.";
+                return;
+            }
+
+            if (password.length < 8) {
+                message.textContent =
+                    "Password must have at least 8 characters.";
+                return;
+            }
+
+            if (currentMode === "register" && password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            message.textContent = "Please wait...";
+
+            try {
+                let result;
+
+                if (currentMode === "register") {
+                    result = await registerUser(username, password);
+                } else {
+                    result = await loginUser(username, password);
+                }
+
+                const user = await getCurrentUser();
+
+                if (!user) {
+                    throw new Error("Account session could not be created.");
+                }
+
+                await showDashboard(user);
+
+            } catch (error) {
+                message.textContent = error.message || "Something went wrong.";
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        async function showDashboard(user) {
+            authSection.style.display = "none";
+            dashboard.style.display = "block";
+
+            document.getElementById("welcomeText").textContent =
+                "Hello, " + (user.user_metadata?.username || "JeoLee fan") + "!";
+
+            try {
+                const profile = await getUserProfile();
+
+                if (profile) {
+                    document.getElementById("coinBalance").textContent =
+                        Number(profile.coin_balance).toLocaleString();
+                }
+
+                const { data: inventory, error } = await supabaseClient
+                    .from("inventory")
+                    .select("seeds, water")
+                    .eq("user_id", user.id)
+                    .single();
+
+                if (error) throw error;
+
+                document.getElementById("inventoryText").textContent =
+                    "🌱 Seeds: " + inventory.seeds +
+                    " | 💧 Water: " + inventory.water;
+
+            } catch (error) {
+                document.getElementById("dashboardMessage").textContent =
+                    "Could not load your account details: " + error.message;
+            }
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            try {
+                await logoutUser();
+                window.location.reload();
+            } catch (error) {
+                document.getElementById("dashboardMessage").textContent =
+                    error.message;
+            }
+        });
+
+        async function checkExistingSession() {
+            const user = await getCurrentUser();
+
+            if (user) {
+                await showDashboard(user);
+            }
+        }
+
+        checkExistingSession();
+    </script>
+
+</body>
+</html>

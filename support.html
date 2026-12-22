@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support JeoLee Universe ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff0f5;
+    color: #70475c;
+}
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+    background:
+        linear-gradient(#321b2c99, #321b2caa),
+        url("images/jeo4.jpg") center 25% / cover no-repeat;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("images/gehlee5.jpg") right center / 50% 100% no-repeat;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 550px;
+    background: #fff8f4ee;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #1c102044;
+}
+
+.logo {
+    font-size: 15px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    color: #b66b8d;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+    color: #a9577e;
+}
+
+.intro {
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 65px;
+    height: 2px;
+    background: #e6a9c2;
+    margin: 20px auto;
+}
+
+.donation-box {
+    background: #fff0f5;
+    border: 1px solid #efcad8;
+    padding: 23px 18px;
+    border-radius: 15px;
+}
+
+.donation-box h2 {
+    color: #a9577e;
+    margin-bottom: 10px;
+}
+
+.donation-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.qr {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: white;
+    padding: 10px;
+}
+
+.qr-caption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #9b6680;
+}
+
+.thank-you {
+    margin-top: 25px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    text-decoration: none;
+    color: white;
+    background: #b66b8d;
+    padding: 12px 25px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #914c6d;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #f8dce7;
+    color: #86536c;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .content {
+        padding: 28px 18px;
+    }
+
+    .hero::before {
+        background-size: cover;
+        background-position: center;
+        opacity: .35;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <main class="content">
+
+        <div class="logo">JEOLEE UNIVERSE ♡</div>
+
+        <h1>Support Our Universe</h1>
+
+        <p>
+    Scan the GoTyme QR code to send your support.
+    Every donation counts as a vote for BOTH Jeo and Gehlee! ♡
+</p>
+
+        <div class="divider"></div>
+
+        <div class="donation-box">
+
+            <h2>Support via GoTyme ♡</h2>
+
+            <p>
+                Scan the QR code below if you would like
+                to support JeoLee Universe.
+            </p>
+
+            <img
+                src="images/qr.jfif"
+                alt="GoTyme donation QR code"
+                class="qr"
+            >
+
+            <div class="qr-caption">
+                GoTyme QR Payment
+            </div>
+
+        </div>
+
+        <p class="thank-you">
+            Every little support is appreciated.
+            Thank you for being part of our universe! ♡
+        </p>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+    </main>
+
+</section>
+
+<footer>
+    JEOLEE UNIVERSE ♡
+    <p>Made with love for Jeo and Gehlee.</p>
+</footer>
+
+</body>
+</html>
