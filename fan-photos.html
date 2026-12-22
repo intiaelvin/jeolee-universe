@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeoLee Fan Photo Wall ♡</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .fan-upload {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #111;
+            border: 1px solid #ff1493;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .fan-upload input,
+        .fan-upload textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            background: #1d1d1d;
+            color: white;
+            border: 1px solid #ff1493;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .fan-upload textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .fan-upload label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        #uploadMessage {
+            margin-top: 15px;
+        }
+
+        .fan-gallery {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fan-gallery h2 {
+            color: #ff1493;
+            margin-bottom: 15px;
+        }
+
+        .fan-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fan-photo-card {
+            background: #111;
+            border: 1px solid #ff1493;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .fan-photo-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fan-photo-card p {
+            padding: 15px;
+            color: white;
+            overflow-wrap: anywhere;
+        }
+
+        .empty-gallery {
+            color: #aaa;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 700px) {
+            .fan-gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 450px) {
+            .fan-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">JEOLEE♡</div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#arcade">Arcade</a></li>
+                <li><a href="fan-photos.html">Fan Photo Wall ♡</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="fan-upload">
+            <h1>JEOLEE FAN PHOTO WALL ♡</h1>
+
+            <p>
+                Share your favorite JeoLee pictures and become
+                part of our little universe!
+            </p>
+
+            <form id="fanPhotoForm">
+
+                <label for="fanPhoto">Choose your picture</label>
+
+                <input
+                    type="file"
+                    id="fanPhoto"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    required
+                >
+
+                <label for="fanCaption">Your caption (optional)</label>
+
+                <textarea
+                    id="fanCaption"
+                    maxlength="300"
+                    placeholder="Write something about your picture..."
+                ></textarea>
+
+                <button type="submit" class="profile-btn" id="submitPhoto">
+                    SUBMIT PHOTO ♡
+                </button>
+
+            </form>
+
+            <p id="uploadMessage"></p>
+
+            <p>
+                Submissions are anonymous and reviewed before
+                appearing in the public gallery.
+            </p>
+        </section>
+
+        <section class="fan-gallery">
+            <h2>COMMUNITY PHOTO WALL ♡</h2>
+
+            <p>Special JeoLee moments shared by our fans.</p>
+
+            <div id="fanGalleryGrid" class="fan-gallery-grid"></div>
+
+            <p id="galleryMessage" class="empty-gallery">
+                Loading fan photos...
+            </p>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script>
+        const form = document.getElementById("fanPhotoForm");
+        const message = document.getElementById("uploadMessage");
+        const submitButton = document.getElementById("submitPhoto");
+
+        const galleryGrid = document.getElementById("fanGalleryGrid");
+        const galleryMessage = document.getElementById("galleryMessage");
+
+        async function loadFanPhotos() {
+            galleryGrid.replaceChildren();
+            galleryMessage.textContent = "Loading fan photos...";
+
+            try {
+                const photos = await getApprovedFanPhotos();
+
+                if (!photos || photos.length === 0) {
+                    galleryMessage.textContent =
+                        "No approved photos yet. Be the first to share a JeoLee moment! ♡";
+                    return;
+                }
+
+                photos.forEach(photo => {
+                    const card = document.createElement("div");
+                    card.className = "fan-photo-card";
+
+                    const image = document.createElement("img");
+                    image.src = photo.imageUrl;
+                    image.alt = "Approved fan-submitted JeoLee photo";
+                    image.loading = "lazy";
+
+                    image.onerror = function() {
+                        card.remove();
+                    };
+
+                    card.appendChild(image);
+
+                    if (photo.caption) {
+                        const caption = document.createElement("p");
+                        caption.textContent = photo.caption;
+                        card.appendChild(caption);
+                    }
+
+                    galleryGrid.appendChild(card);
+                });
+
+                galleryMessage.textContent = "";
+
+            } catch (error) {
+                console.error(error);
+
+                galleryMessage.textContent =
+                    "Unable to load fan photos. Please try again later.";
+            }
+        }
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const file = document.getElementById("fanPhoto").files[0];
+            const caption = document.getElementById("fanCaption").value;
+
+            submitButton.disabled = true;
+            message.textContent = "Submitting your photo...";
+
+            try {
+                await submitFanPhoto(file, caption);
+
+                message.textContent =
+                    "Your photo was submitted! ♡ It is waiting for approval.";
+
+                form.reset();
+
+            } catch (error) {
+                message.textContent = "Upload failed: " + error.message;
+
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        loadFanPhotos();
+    </script>
+
+</body>
+</html>

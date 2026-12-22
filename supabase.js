@@ -7,6 +7,8 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
+// USER AUTHENTICATION
+
 async function usernameAuth(action, username, password) {
     const { data, error } = await supabaseClient.functions.invoke(
         "username-auth",
@@ -27,7 +29,6 @@ async function usernameAuth(action, username, password) {
 
 async function registerUser(username, password) {
     await usernameAuth("register", username, password);
-
     return await loginUser(username, password);
 }
 
@@ -76,4 +77,98 @@ async function getUserProfile() {
     if (error) throw error;
 
     return data;
+}
+
+// JEOLEE FAN PHOTO SUBMISSIONS
+
+async function submitFanPhoto(file, caption) {
+    if (!file) {
+        throw new Error("Please choose a photo first.");
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        throw new Error("Only JPG, PNG, WEBP, and GIF images are allowed.");
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Your photo must be 5 MB or smaller.");
+    }
+
+    caption = String(caption || "").trim();
+
+    if (caption.length > 300) {
+        throw new Error("Caption must be 300 characters or less.");
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const fileName = `${crypto.randomUUID()}.${extension}`;
+    const filePath = `submissions/${fileName}`;
+
+    const { error: uploadError } = await supabaseClient
+        .storage
+        .from("fan-photos")
+        .upload(filePath, file, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: file.type
+        });
+
+    if (uploadError) {
+        throw uploadError;
+    }
+
+    const { error: databaseError } = await supabaseClient
+        .from("fan_photo_submissions")
+        .insert({
+            image_path: filePath,
+            caption: caption,
+            status: "pending"
+        });
+
+    if (databaseError) {
+        await supabaseClient
+            .storage
+            .from("fan-photos")
+            .remove([filePath]);
+
+        throw databaseError;
+    }
+
+    return {
+        success: true,
+        message: "Your photo is waiting for approval!"
+    };
+}
+
+// GET APPROVED FAN PHOTOS
+
+async function getApprovedFanPhotos() {
+    const { data, error } = await supabaseClient
+        .from("fan_photo_submissions")
+        .select("id, image_path, caption, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        throw error;
+    }
+
+    return data.map(photo => {
+        const { data: imageData } = supabaseClient
+            .storage
+            .from("fan-photos")
+            .getPublicUrl(photo.image_path);
+
+        return {
+            ...photo,
+            imageUrl: imageData.publicUrl
+        };
+    });
 }
