@@ -14,16 +14,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const pictures = [
-        "gehlee1.jpg.jfif",
-        "gehlee2.jpg.jfif",
-        "gehlee3.jpg.jfif",
-        "gehlee4.jpg.jfif",
-        "gehlee5.jpg.jfif.jfif",
-        "jeo1.jpg.jfif",
-        "jeo2.jpg.jfif",
-        "jeo3.jpg.jfif",
-        "jeo4.jpg.jfif",
-        "jeolee1.jpg.jfif"
+        "images/gehlee1.jpg.jfif",
+        "images/gehlee2.jpg.jfif",
+        "images/gehlee3.jpg.jfif",
+        "images/gehlee4.jpg.jfif",
+        "images/gehlee5.jpg.jfif.jfif",
+        "images/jeo1.jpg.jfif",
+        "images/jeo2.jpg.jfif",
+        "images/jeo3.jpg.jfif",
+        "images/jeo4.jpg.jfif",
+        "images/jeolee1.jpg.jfif"
     ];
 
     let size = 3;
@@ -34,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
     let gameStarted = false;
     let currentImage = "";
 
-    // Create guide picture
     let guide = document.getElementById("scrambleGuide");
 
     if (!guide) {
@@ -87,10 +86,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function renderBoard() {
         board.innerHTML = "";
         board.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
-        board.style.touchAction = "none";
 
         tiles.forEach(function (tile, index) {
             const button = document.createElement("button");
+
             button.type = "button";
             button.className = "scramble-tile";
 
@@ -104,54 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 button.style.backgroundPosition = getBackgroundPosition(tile);
                 button.setAttribute("aria-label", `Tile ${tile + 1}`);
 
-                let startX = 0;
-                let startY = 0;
-                let swiped = false;
-
-                button.addEventListener("pointerdown", function (event) {
-                    startX = event.clientX;
-                    startY = event.clientY;
-                    swiped = false;
-                });
-
-                button.addEventListener("pointerup", function (event) {
-                    const dx = event.clientX - startX;
-                    const dy = event.clientY - startY;
-
-                    if (Math.abs(dx) < 25 && Math.abs(dy) < 25) return;
-
-                    swiped = true;
-
-                    let row = Math.floor(index / size);
-                    let column = index % size;
-
-                    if (Math.abs(dx) > Math.abs(dy)) {
-                        column += dx > 0 ? 1 : -1;
-                    } else {
-                        row += dy > 0 ? 1 : -1;
-                    }
-
-                    if (
-                        row >= 0 &&
-                        row < size &&
-                        column >= 0 &&
-                        column < size
-                    ) {
-                        const targetIndex = row * size + column;
-
-                        if (tiles[targetIndex] === size * size - 1) {
-                            moveTile(index);
-                        }
-                    }
-                });
-
-                button.addEventListener("click", function (event) {
-                    if (swiped) {
-                        swiped = false;
-                        event.preventDefault();
-                        return;
-                    }
-
+                button.addEventListener("click", function () {
                     moveTile(index);
                 });
             }
@@ -180,6 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
             [tiles[emptyIndex], tiles[index]];
 
         moves++;
+
         updateStats();
         renderBoard();
 
@@ -211,6 +164,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             previousEmpty = emptyIndex;
         }
+
+        if (tiles.every((tile, i) => tile === i)) {
+            shuffleBoard();
+        }
     }
 
     function finishGame() {
@@ -235,6 +192,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function startGame() {
+        stopTimer();
+
+        gameStarted = false;
         size = Number(difficulty.value);
 
         if (![3, 4, 5].includes(size)) {
@@ -243,19 +203,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         currentImage = pictures[Math.floor(Math.random() * pictures.length)];
 
+        board.innerHTML = `<p class="game-message">Loading your JeoLee picture...</p>`;
+        resultDisplay.innerHTML = "";
+
         const image = new Image();
 
         image.onload = function () {
-            stopTimer();
-
             moves = 0;
             seconds = 0;
             gameStarted = true;
 
             guideImage.src = currentImage;
             guide.style.display = "block";
-
-            resultDisplay.innerHTML = "";
 
             shuffleBoard();
             updateStats();
@@ -269,9 +228,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             board.innerHTML = `
                 <p class="game-message">
-                    Image not found! Check your image filenames.
+                    Image not found: ${currentImage}
                 </p>
             `;
+
+            console.error("Picture Scramble image failed to load:", currentImage);
         };
 
         image.src = currentImage;

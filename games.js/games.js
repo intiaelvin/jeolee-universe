@@ -8,22 +8,30 @@ document.addEventListener("DOMContentLoaded", function () {
     const scoreDisplay = document.getElementById("score");
     const resultDisplay = document.getElementById("result");
 
-    if (!startButton || !difficulty || !gameBoard) {
+    if (
+        !startButton ||
+        !difficulty ||
+        !gameBoard ||
+        !timerDisplay ||
+        !movesDisplay ||
+        !scoreDisplay ||
+        !resultDisplay
+    ) {
         console.error("Memory Match elements not found.");
         return;
     }
 
     const pictures = [
-        "gehlee1.jpg.jfif",
-        "gehlee2.jpg.jfif",
-        "gehlee3.jpg.jfif",
-        "gehlee4.jpg.jfif",
-        "gehlee5.jpg.jfif.jfif",
-        "jeo1.jpg.jfif",
-        "jeo2.jpg.jfif",
-        "jeo3.jpg.jfif",
-        "jeo4.jpg.jfif",
-        "jeolee1.jpg.jfif"
+        "images/gehlee1.jpg.jfif",
+        "images/gehlee2.jpg.jfif",
+        "images/gehlee3.jpg.jfif",
+        "images/gehlee4.jpg.jfif",
+        "images/gehlee5.jpg.jfif.jfif",
+        "images/jeo1.jpg.jfif",
+        "images/jeo2.jpg.jfif",
+        "images/jeo3.jpg.jfif",
+        "images/jeo4.jpg.jfif",
+        "images/jeolee1.jpg.jfif"
     ];
 
     let cards = [];
@@ -47,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function startTimer() {
-        clearInterval(timer);
+        stopTimer();
 
         timer = setInterval(function () {
             seconds++;
@@ -72,7 +80,12 @@ document.addEventListener("DOMContentLoaded", function () {
     function startGame() {
         stopTimer();
 
-        const pairCount = Number(difficulty.value);
+        const pairCount = {
+            easy: 6,
+            medium: 8,
+            hard: 10
+        }[difficulty.value] || 6;
+
         const selectedPictures = shuffle([...pictures]).slice(0, pairCount);
 
         cards = shuffle(

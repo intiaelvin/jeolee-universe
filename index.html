@@ -56,16 +56,25 @@
         </div>
     </section>
 
+    <!-- GALLERY -->
     <section class="gallery" id="gallery">
         <h2>OUR GALLERY</h2>
         <p>A collection of memorable photos.</p>
 
         <div class="gallery-container">
-            <img src="images/jeo1.jpg.jfif" alt="Jeo">
-            <img src="images/gehlee1.jpg.jfif" alt="Gehlee">
+            <img src="images/jeo1.jpg.jfif" alt="Jeo 1">
+            <img src="images/jeo2.jpg.jfif" alt="Jeo 2">
+            <img src="images/jeo3.jpg.jfif" alt="Jeo 3">
+            <img src="images/jeo4.jpg.jfif" alt="Jeo 4">
+
+            <img src="images/gehlee1.jpg.jfif" alt="Gehlee 1">
+            <img src="images/gehlee2.jpg.jfif" alt="Gehlee 2">
+            <img src="images/gehlee3.jpg.jfif" alt="Gehlee 3">
+            <img src="images/gehlee4.jpg.jfif" alt="Gehlee 4">
         </div>
     </section>
 
+    <!-- SPECIAL MOMENTS -->
     <section class="moments" id="moments">
         <h2>SPECIAL MOMENTS</h2>
         <p>Celebrating the unforgettable moments that make JeoLee special.</p>
@@ -86,6 +95,7 @@
         </div>
     </section>
 
+    <!-- ARCADE -->
     <section class="game-section" id="arcade">
 
         <p class="section-label">PLAY WITH US</p>
@@ -113,6 +123,7 @@
 
         </div>
 
+        <!-- MEMORY MATCH -->
         <div id="memoryGame" class="game-screen" style="display:none;">
 
             <button class="profile-btn back-button" onclick="backToMenu()" type="button">
@@ -168,6 +179,7 @@
 
         </div>
 
+        <!-- PICTURE SCRAMBLE -->
         <div id="scrambleGame" class="game-screen" style="display:none;">
 
             <button class="profile-btn back-button" onclick="backToMenu()" type="button">
@@ -225,6 +237,7 @@
 
     </section>
 
+    <!-- SUPPORT -->
     <section class="support-section" id="support">
         <h2>SUPPORT JEOLEE UNIVERSE ♡</h2>
 
@@ -239,12 +252,14 @@
         </a>
     </section>
 
+    <!-- FOOTER -->
     <footer>
         <h3>JEOLEE♡</h3>
         <p>Made with love for Jeo and Gehlee.</p>
         <p>© 2026 JeoLee Universe. All rights reserved.</p>
     </footer>
 
+    <!-- GAME NAVIGATION -->
     <script>
         function openGame(gameId) {
             document.getElementById("gameMenu").style.display = "none";
@@ -264,9 +279,7 @@
 
     <script src="script.js"></script>
     <script src="games.js/games.js"></script>
-    <script src="scramble.js/scramble.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase.js"></script>
+    <script src="games.js/scramble.js"></script>
 
 </body>
 </html>
